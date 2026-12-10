@@ -1,5 +1,8 @@
 if (BUILD_BOOST)
-    set(CMAKE_CXX_FLAGS "-Wno-uninitialized;-Wno-deprecated-copy")
+    # Boost.Build (b2) passes cflags to both C and C++ compilers.
+    # Remove the C standard flag (-std=...) to avoid a cc1plus error when compiling C++ files with -Werror.
+    string(REGEX REPLACE "-std=[^ ]+" "" CMAKE_C_FLAGS "${CMAKE_C_FLAGS}")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-uninitialized -Wno-deprecated-copy")
 
     ExternalTarget(boost
         URL     https://github.com/boostorg/boost/releases/download/boost-1.88.0/boost-1.88.0-cmake.tar.gz
@@ -9,7 +12,6 @@ if (BUILD_BOOST)
                            --with-toolset=gcc
                            --with-libraries=date_time,filesystem,log,program_options,system,thread
         INSTALL_COMMAND
-            CXXFLAGS='${CMAKE_CXX_FLAGS};-Wno-uninitialized'
             ./b2 linkflags=\"${CMAKE_EXE_LINKER_FLAGS}\" cflags=\"${CMAKE_C_FLAGS}\" cxxflags=\"${CMAKE_CXX_FLAGS}\"
                  architecture=x86
                  address-model=64
