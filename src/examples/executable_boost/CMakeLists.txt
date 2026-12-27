@@ -8,8 +8,6 @@ ExecTarget(executable_boost
         boost
         pthread
 )
-target_compile_options(executable_boost PRIVATE -Wno-maybe-uninitialized)
-target_link_options(executable_boost PRIVATE -Wno-maybe-uninitialized)
 
 ExampleTarget(example_boost
     SOURCES
