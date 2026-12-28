@@ -1,4 +1,4 @@
-ConfigureFile(version_file version.h
+ConfigureFile(version_file version.h.in version.h
     CMAKE_TEST_PROJECT_VERSION=101
 )
 
