@@ -23,4 +23,3 @@ include(${COMMON_MAIN_CMAKE} PUBLIC)
 ################################################################################
 
 add_subdirectory(libs/ext_shared_lib)
-

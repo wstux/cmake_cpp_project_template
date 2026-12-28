@@ -18,7 +18,8 @@ void trigger_buffer_overflow()
     std::cout << "Run address sanitizer test" << std::endl;
 
     std::vector<int> v = {1, 2, 3};
-    int invalid_value = v[5]; // Out of bounds error
+    volatile std::size_t idx = 5;
+    int invalid_value = v[idx]; // Out of bounds error
     std::cout << "Value (mast not be printed): " << invalid_value << std::endl;
 }
 

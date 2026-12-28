@@ -1,18 +1,22 @@
 if (BUILD_BOOST)
     # Boost.Build (b2) passes cflags to both C and C++ compilers.
     # Remove the C standard flag (-std=...) to avoid a cc1plus error when compiling C++ files with -Werror.
-    string(REGEX REPLACE "-std=[^ ]+" "" CMAKE_C_FLAGS "${CMAKE_C_FLAGS}")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-uninitialized -Wno-deprecated-copy")
+    SanitizeExternalFlags(_boost_c_flags _boost_cxx_flags)
+
+    # Map CMake compiler ID ('GNU' / 'Clang') to Boost.Build toolset ('gcc' / 'clang')
+    string(TOLOWER "${CMAKE_CXX_COMPILER_ID}" _boost_toolset)
+    string(REPLACE "gnu" "gcc" _boost_toolset "${_boost_toolset}")
 
     ExternalTarget(boost
         URL     https://github.com/boostorg/boost/releases/download/boost-1.88.0/boost-1.88.0-cmake.tar.gz
         URL_MD5 "fe33be48eeb6de4dc2fefe60a3834c1f"
         CONFIGURE_COMMAND
             ./bootstrap.sh --prefix=${EXTERNALS_PREFIX}/boost/install
-                           --with-toolset=gcc
+                           --with-toolset=${_boost_toolset}
                            --with-libraries=date_time,filesystem,log,program_options,system,thread
         INSTALL_COMMAND
-            ./b2 linkflags=\"${CMAKE_EXE_LINKER_FLAGS}\" cflags=\"${CMAKE_C_FLAGS}\" cxxflags=\"${CMAKE_CXX_FLAGS}\"
+            #./b2 linkflags=\"${CMAKE_EXE_LINKER_FLAGS}\" cflags=\"${_boost_c_flags}\" cxxflags=\"${_boost_cxx_flags}\"
+            ./b2 cflags=\"${_boost_c_flags}\" cxxflags=\"${_boost_cxx_flags}\"
                  architecture=x86
                  address-model=64
                  link=static
