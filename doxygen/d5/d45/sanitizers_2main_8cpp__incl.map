@@ -1,0 +1,11 @@
+<map id="src/examples/sanitizers/main.cpp" name="src/examples/sanitizers/main.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="93,5,269,50"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,98,85,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,50,81,92,78,87,142,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="109,98,168,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,49,154,86,150,82,168,52"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="192,98,255,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="194,48,212,85,207,83,191,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="279,98,342,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="216,48,279,89,274,89,215,53"/>
+</map>
